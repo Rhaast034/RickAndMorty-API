@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Monochrome soft palette variables */
+:root {
+  --mc-bg: #f7f7f7; /* background (claro, neutral) */
+  --mc-surface: #ffffff; /* card / modal (superficie clara) */
+  --mc-border: #e6e6e6; /* borders */
+  --mc-text: #0b0b0b; /* texto primario oscuro */
+  --mc-muted: #6b7280; /* texto secundario */
+  --mc-accent: #111827; /* acento oscuro para contrastes */
+}
+
+/* Theme helper class (in case you want to scope the palette) */
+.theme-monochrome {
+  color-scheme: dark;
+  background-color: var(--mc-bg);
+  color: var(--mc-text);
+}
+
+/* Utility overrides to map some common Tailwind classes to the new palette
+	 These selectors are intentionally specific so Tailwind utilities still work
+	 but our palette visually replaces the grays used across the app. */
+.bg-gray-950 {
+  background-color: var(--mc-bg) !important;
+}
+.bg-gray-900 {
+  background-color: var(--mc-surface) !important;
+}
+.bg-gray-800 {
+  background-color: color-mix(
+    in srgb,
+    var(--mc-surface) 85%,
+    black 15%
+  ) !important;
+}
+.text-gray-100 {
+  color: var(--mc-text) !important;
+}
+.text-gray-300 {
+  color: var(--mc-muted) !important;
+}
+.border-gray-700 {
+  border-color: var(--mc-border) !important;
+}
+
+/* Small helpers */
+.muted {
+  color: var(--mc-muted);
+}
+.surface {
+  background-color: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+}
